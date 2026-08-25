@@ -1,0 +1,21 @@
+{
+  "name": "gameloop-js-core",
+  "version": "1.0.0",
+  "description": "A mini game engine demonstrating JavaScript Closures, Event Loop, Hoisting, and Promises vs Callbacks",
+  "main": "src/game.js",
+  "scripts": {
+    "start": "node src/cli.js",
+    "demo": "node src/cli.js"
+  },
+  "keywords": [
+    "javascript",
+    "closures",
+    "event-loop",
+    "hoisting",
+    "promises",
+    "callbacks",
+    "gameloop"
+  ],
+  "author": "Sahaj Srivastava",
+  "license": "MIT"
+}

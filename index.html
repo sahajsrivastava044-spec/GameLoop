@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JS GameLoop & Concept Engine</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo-badge">⚡ Advanced JS Architecture ⚡</div>
+      <h1>GameLoop Core Engine</h1>
+      <p class="subtitle">Interactive Deep-Dive into Closures, Hoisting, Event Loop, and Promises vs Callbacks</p>
+    </header>
+
+    <div class="grid-2">
+      
+      <!-- ================================================================
+           CARD 1: JAVASCRIPT CLOSURES
+           ================================================================ -->
+      <div class="card" id="card-closures">
+        <div class="card-header">
+          <div class="card-title">⚔️ 1. Closures: Encapsulated Fighters</div>
+          <span class="concept-tag">Lexical Scope</span>
+        </div>
+        <div class="explanation">
+          <strong>How it works:</strong> The factory function <code>createFighter()</code> maintains private state variables (<code>hp</code>, <code>combo</code>, <code>shield</code>) inaccessible from outside. Methods retain exclusive closure access to mutate state safely.
+        </div>
+
+        <div class="arena-fighters">
+          <div class="fighter-box" id="hero-box">
+            <div class="fighter-name">🛡️ Cyber Knight (Player)</div>
+            <div class="hp-bar-container">
+              <div class="hp-bar-fill" id="hero-hp-bar" style="width: 100%;"></div>
+            </div>
+            <div class="hp-text" id="hero-hp-text">HP: 100 / 100</div>
+            <div class="stats-row">
+              <span class="stats-badge" id="hero-shield">Shield: 0</span>
+              <span class="stats-badge" id="hero-combo">Combo: x0</span>
+            </div>
+          </div>
+
+          <div class="fighter-box" id="boss-box">
+            <div class="fighter-name">🐉 Shadow Dragon (Boss)</div>
+            <div class="hp-bar-container">
+              <div class="hp-bar-fill" id="boss-hp-bar" style="width: 100%;"></div>
+            </div>
+            <div class="hp-text" id="boss-hp-text">HP: 120 / 120</div>
+            <div class="stats-row">
+              <span class="stats-badge" id="boss-status">Status: Alive</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="btn-attack">⚔️ Attack Boss</button>
+          <button id="btn-shield" class="btn-alt">🛡️ Barrier (+25)</button>
+          <button id="btn-heal" class="btn-alt">💚 Heal (+20)</button>
+          <button id="btn-hack-hp" class="btn-danger">🚫 Hack HP (hero.hp = 999)</button>
+          <button id="btn-reset-arena" class="btn-warning">🔄 Reset</button>
+        </div>
+
+        <div class="console-box" id="closure-logs">
+          <div class="log-entry">[READY] Arena initialized with closure-encapsulated fighters.</div>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           CARD 2: JAVASCRIPT HOISTING
+           ================================================================ -->
+      <div class="card" id="card-hoisting">
+        <div class="card-header">
+          <div class="card-title">📜 2. Hoisting & Temporal Dead Zone</div>
+          <span class="concept-tag">Creation vs Execution</span>
+        </div>
+        <div class="explanation">
+          <strong>How it works:</strong> In JS execution context, <strong>Function Declarations</strong> are hoisted with their definitions, <strong>var</strong> variables are hoisted as <code>undefined</code>, while <strong>let / const</strong> stay in the <em>Temporal Dead Zone (TDZ)</em>.
+        </div>
+
+        <div class="action-row">
+          <button id="btn-run-hoisting">🚀 Run Hoisting Inspector</button>
+          <button id="btn-clear-hoisting" class="btn-alt">🧹 Clear Logs</button>
+        </div>
+
+        <div class="console-box" id="hoisting-logs">
+          <div class="log-entry">[READY] Click "Run Hoisting Inspector" to evaluate execution phase behaviors.</div>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           CARD 3: JAVASCRIPT EVENT LOOP
+           ================================================================ -->
+      <div class="card" id="card-event-loop">
+        <div class="card-header">
+          <div class="card-title">⏱️ 3. Event Loop: Turn Scheduler</div>
+          <span class="concept-tag">Sync → Micro → Macro</span>
+        </div>
+        <div class="explanation">
+          <strong>How it works:</strong> The Call Stack executes synchronous code first. Once clear, the <strong>Microtask Queue</strong> (Promise callbacks, <code>queueMicrotask</code>) is drained completely before processing the next <strong>Macrotask</strong> (<code>setTimeout</code>).
+        </div>
+
+        <div class="event-loop-lanes">
+          <div class="lane lane-sync">
+            <div class="lane-title">1. Call Stack</div>
+            <div class="lane-desc">Synchronous Operations</div>
+          </div>
+          <div class="lane lane-micro">
+            <div class="lane-title">2. Microtasks</div>
+            <div class="lane-desc">Promise.then / microtask</div>
+          </div>
+          <div class="lane lane-macro">
+            <div class="lane-title">3. Macrotasks</div>
+            <div class="lane-desc">setTimeout / Timers</div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="btn-run-event-loop">⚡ Trigger Turn Cycle</button>
+          <button id="btn-clear-event-loop" class="btn-alt">🧹 Clear</button>
+        </div>
+
+        <div class="console-box" id="event-loop-logs">
+          <div class="log-entry">[READY] Click "Trigger Turn Cycle" to observe exact execution priority order.</div>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           CARD 4: PROMISES VS CALLBACKS
+           ================================================================ -->
+      <div class="card" id="card-promises">
+        <div class="card-header">
+          <div class="card-title">✨ 4. Promises vs. Callbacks Spellbook</div>
+          <span class="concept-tag">Async Patterns</span>
+        </div>
+        <div class="explanation">
+          <strong>How it works:</strong> Multi-step async tasks (Gather Reagents → Channel Mana → Unleash Spell) executed via legacy nested error-first callbacks vs modern composable Promises and <code>async/await</code>.
+        </div>
+
+        <div class="action-row">
+          <button id="btn-run-callback" class="btn-warning">📜 Callback Ritual (Hell)</button>
+          <button id="btn-run-promise" class="btn-alt">🔗 Promise Chain (.then)</button>
+          <button id="btn-run-async">⚡ Async / Await</button>
+          <button id="btn-run-fail" class="btn-danger">💥 Simulate Error</button>
+          <button id="btn-run-combo" class="btn-alt">🔥 Dual Combo (Promise.all)</button>
+        </div>
+
+        <div class="console-box" id="promise-logs">
+          <div class="log-entry">[READY] Select an async spell ritual to execute.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <footer>
+      <p>JS GameLoop Project | Demonstrating Closures, Hoisting, Event Loop & Promises</p>
+      <p><a href="https://github.com/sahajsrivastava044-spec/GameLoop.git" target="_blank">View GitHub Repository: GameLoop</a></p>
+    </footer>
+  </div>
+
+  <!-- Load Core Game Engine -->
+  <script src="src/game.js"></script>
+
+  <!-- Browser UI Controller Script -->
+  <script>
+    // ========================================================================
+    // UI CONTROLLER & DOM BINDINGS
+    // ========================================================================
+    let hero = createFighter('Cyber Knight', 100, 25);
+    let boss = createFighter('Shadow Dragon', 120, 18);
+
+    function appendLog(elementId, message, tagClass = '') {
+      const consoleBox = document.getElementById(elementId);
+      const entry = document.createElement('div');
+      entry.className = 'log-entry';
+      if (tagClass) {
+        entry.innerHTML = `<span class="${tagClass}">[${tagClass.replace('tag-', '').toUpperCase()}]</span> ${message}`;
+      } else {
+        entry.textContent = message;
+      }
+      consoleBox.appendChild(entry);
+      consoleBox.scrollTop = consoleBox.scrollHeight;
+    }
+
+    function updateFighterUI() {
+      const heroStats = hero.getStats();
+      const bossStats = boss.getStats();
+
+      // Hero UI
+      const heroHpPercent = Math.max(0, (heroStats.hp / heroStats.maxHp) * 100);
+      document.getElementById('hero-hp-bar').style.width = heroHpPercent + '%';
+      document.getElementById('hero-hp-text').textContent = `HP: ${heroStats.hp} / ${heroStats.maxHp}`;
+      document.getElementById('hero-shield').textContent = `Shield: ${heroStats.shield}`;
+      document.getElementById('hero-combo').textContent = `Combo: x${heroStats.combo}`;
+
+      // Boss UI
+      const bossHpPercent = Math.max(0, (bossStats.hp / bossStats.maxHp) * 100);
+      document.getElementById('boss-hp-bar').style.width = bossHpPercent + '%';
+      document.getElementById('boss-hp-text').textContent = `HP: ${bossStats.hp} / ${bossStats.maxHp}`;
+      document.getElementById('boss-status').textContent = bossStats.isAlive ? 'Status: Alive' : 'Status: DEFEATED 💀';
+    }
+
+    // 1. Closures Interactions
+    document.getElementById('btn-attack').addEventListener('click', () => {
+      if (!boss.getStats().isAlive) {
+        appendLog('closure-logs', 'Boss is already defeated! Click Reset.', 'tag-fail');
+        return;
+      }
+      const atkResult = hero.attack(boss);
+      appendLog('closure-logs', atkResult.message, 'tag-pass');
+
+      // Boss counter-attack if alive
+      if (boss.getStats().isAlive) {
+        setTimeout(() => {
+          const bossAtk = boss.attack(hero);
+          appendLog('closure-logs', `Boss retaliates: ${bossAtk.message}`, 'tag-macro');
+          updateFighterUI();
+        }, 300);
+      }
+      updateFighterUI();
+    });
+
+    document.getElementById('btn-shield').addEventListener('click', () => {
+      const res = hero.activateShield(25);
+      appendLog('closure-logs', `Activated shield barrier (+25 Shield). Total: ${res.shield}`, 'tag-sync');
+      updateFighterUI();
+    });
+
+    document.getElementById('btn-heal').addEventListener('click', () => {
+      const res = hero.heal(20);
+      appendLog('closure-logs', `Healed +${res.healedFor} HP (HP: ${res.hp})`, 'tag-pass');
+      updateFighterUI();
+    });
+
+    document.getElementById('btn-hack-hp').addEventListener('click', () => {
+      hero.hp = 9999; // Illegal direct assignment attempt
+      appendLog('closure-logs', 'Attempted: hero.hp = 9999; Result: Ignored by closure!', 'tag-fail');
+      appendLog('closure-logs', `Getter verified HP is still: ${hero.getStats().hp}`, 'tag-sync');
+      updateFighterUI();
+    });
+
+    document.getElementById('btn-reset-arena').addEventListener('click', () => {
+      hero = createFighter('Cyber Knight', 100, 25);
+      boss = createFighter('Shadow Dragon', 120, 18);
+      document.getElementById('closure-logs').innerHTML = '<div class="log-entry">[RESET] Arena reset with fresh closures.</div>';
+      updateFighterUI();
+    });
+
+    // 2. Hoisting Interactions
+    document.getElementById('btn-run-hoisting').addEventListener('click', () => {
+      const logs = runHoistingDemonstration();
+      const consoleBox = document.getElementById('hoisting-logs');
+      consoleBox.innerHTML = '';
+      logs.forEach(log => {
+        const tag = log.status === 'PASS' ? 'tag-pass' : 'tag-fail';
+        appendLog('hoisting-logs', `<strong>${log.concept}</strong>: ${log.result}`, tag);
+      });
+    });
+
+    document.getElementById('btn-clear-hoisting').addEventListener('click', () => {
+      document.getElementById('hoisting-logs').innerHTML = '<div class="log-entry">[CLEARED]</div>';
+    });
+
+    // 3. Event Loop Interactions
+    document.getElementById('btn-run-event-loop').addEventListener('click', () => {
+      const consoleBox = document.getElementById('event-loop-logs');
+      consoleBox.innerHTML = '<div class="log-entry">--- Beginning Event Loop Turn Cycle ---</div>';
+
+      runEventLoopDemo((timeline) => {
+        timeline.forEach(step => {
+          let tag = 'tag-sync';
+          if (step.phase === 'MICROTASK') tag = 'tag-micro';
+          if (step.phase === 'MACROTASK') tag = 'tag-macro';
+          appendLog('event-loop-logs', step.message, tag);
+        });
+        appendLog('event-loop-logs', '✓ Event Loop Cycle Complete: Notice Call Stack → Microtasks → Macrotasks order!', 'tag-pass');
+      });
+    });
+
+    document.getElementById('btn-clear-event-loop').addEventListener('click', () => {
+      document.getElementById('event-loop-logs').innerHTML = '<div class="log-entry">[CLEARED]</div>';
+    });
+
+    // 4. Promises vs Callbacks Interactions
+    document.getElementById('btn-run-callback').addEventListener('click', () => {
+      appendLog('promise-logs', 'Running Callback Ritual (Nested timeouts)...', 'tag-callback');
+      castSpellCallback('Pyroblast Hellfire', null, (err, res) => {
+        if (err) {
+          appendLog('promise-logs', err.message, 'tag-fail');
+        } else {
+          res.logs.forEach(l => appendLog('promise-logs', l, 'tag-callback'));
+          appendLog('promise-logs', `✓ Callback Ritual Finished (${res.damage} DMG)`, 'tag-pass');
+        }
+      });
+    });
+
+    document.getElementById('btn-run-promise').addEventListener('click', () => {
+      appendLog('promise-logs', 'Running Promise Chain (.then)...', 'tag-promise');
+      castSpellWithPromiseChain('Arcane Nova').then(res => {
+        res.logs.forEach(l => appendLog('promise-logs', l, 'tag-promise'));
+        appendLog('promise-logs', `✓ Promise Chain Resolved (${res.damage} DMG)`, 'tag-pass');
+      });
+    });
+
+    document.getElementById('btn-run-async').addEventListener('click', async () => {
+      appendLog('promise-logs', 'Running async / await spellcasting...', 'tag-sync');
+      const res = await castSpellWithAsyncAwait('Glacial Tempest');
+      res.logs.forEach(l => appendLog('promise-logs', l, 'tag-sync'));
+      appendLog('promise-logs', `✓ Async/Await Succeeded (${res.damage} DMG)`, 'tag-pass');
+    });
+
+    document.getElementById('btn-run-fail').addEventListener('click', async () => {
+      appendLog('promise-logs', 'Simulating spell failure at Step 2 (mana depletion)...', 'tag-fail');
+      const res = await castSpellWithAsyncAwait('Dark Void', 'mana');
+      res.logs.forEach(l => appendLog('promise-logs', l, 'tag-fail'));
+    });
+
+    document.getElementById('btn-run-combo').addEventListener('click', async () => {
+      appendLog('promise-logs', 'Triggering Promise.all([Meteor, Lightning])...', 'tag-macro');
+      const res = await castDualSpellCombo('Meteor Rain', 'Chain Lightning');
+      appendLog('promise-logs', `✓ Dual Combo Completed in parallel in ${res.totalTimeMs}ms (Total DMG: ${res.combinedDamage})`, 'tag-pass');
+    });
+
+    // Initial render
+    updateFighterUI();
+  </script>
+</body>
+</html>
